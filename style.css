@@ -1,0 +1,175 @@
+
+        body{
+            margin: 0;
+            background-color: rgb(165, 102, 102);
+            height: 100%;
+            width: 100%;
+            border-radius: 40px;        
+        }   
+        header{
+            background-color:blanchedalmond;
+            color:rgb(128, 44, 44);
+            padding: 20px;
+            text-align: center;
+            font-size: 45px;
+            font-weight: bolder;
+        }
+        #searchBox{
+            width: 35%;
+            height: 30px;
+            margin: 20px auto;
+            display: block;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: 2px solid rgb(96, 4, 110);
+        }
+        .gallery{
+            display: grid;
+            grid-template-columns: repeat(4, minmax(260px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }   
+        .card{
+            background: white;
+            padding: 0px;
+            border-radius: 35px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border 0.35s ease;
+            border: 3px solid transparent;
+        }
+        .card:hover{
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 18px 40px black;
+            border: 5px solid yellow;
+        }
+        .card:hover img{
+            filter: brightness(1.08) saturate(1.2);
+        }
+        .card img{
+            width: 100%;
+            height: 220px;
+            border-radius: 30px;
+            object-fit: cover;
+        }
+        .caption{
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            padding-top: 0px;
+            color: brown;
+        }
+        .popup{
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 30px 0;
+            z-index: 999;
+        }
+        .close{
+            position: fixed;
+            top: 15px;
+            right: 30px;
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+        }
+        #downloadBtn{
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            padding: 12px 22px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: none;
+            background: rgb(58, 7, 240);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        #downloadBtn:hover{
+            background: orange;
+        }
+
+        .big-image img{
+            width: 70%;
+            max-width: 800px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .thumb-box{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+        .thumb-box img{
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .thumb-box img:hover{
+            opacity: 1;
+            transform: scale(1.05);
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 18px 40px yellow;
+            border: 5px solid white;
+        } 
+        
+        .fullscreen{
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .fullscreen img{
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 10px;
+        }
+        .fullscreen .closeFull{
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 55px;
+            color: white;
+            cursor: pointer;
+        }
+        @media (max-width: 1024px){
+        .gallery{
+            grid-template-columns: repeat(2, 1fr);
+            padding: 20px;
+        }
+        }
+
+        @media (max-width: 600px){
+        .gallery{
+            grid-template-columns: 1fr;
+            padding: 15px;
+        }
+
+        #searchBox{
+            width: 90%;
+        }
+
+        header{
+            font-size: 32px;
+        }
+        }
